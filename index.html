@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>ROMA-CRAFT · Online Parkour 3D</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  { "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+    "socket.io-client": "https://cdn.jsdelivr.net/npm/socket.io-client@4.8.1/dist/socket.io.esm.min.js"
+  } }
+  </script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <canvas id="view"></canvas>
+
+  <section id="menu" class="screen">
+    <h1>ROMA<span>CRAFT</span></h1>
+    <p>Online parkour 3D</p>
+    <nav>
+      <button class="primary" data-go="online">PLAY ONLINE</button>
+      <button data-go="online">CREATE ROOM</button>
+      <button data-go="online">JOIN ROOM</button>
+      <button data-go="character">CHARACTER</button>
+      <button data-go="maps">MAPS (SOLO)</button>
+      <button data-go="settings">SETTINGS</button>
+      <button data-go="about">ABOUT</button>
+    </nav>
+  </section>
+
+  <section id="online" class="screen" hidden>
+    <h2>Play online</h2>
+    <button id="quick" class="primary">Quick match</button>
+    <button id="create">Create room</button>
+    <input id="join-code" maxlength="5" placeholder="Room code" autocapitalize="characters" autocomplete="off">
+    <button id="join">Join room</button>
+    <button data-go="menu">Back</button>
+  </section>
+
+  <section id="lobby" class="screen" hidden>
+    <h2>Room <span id="code"></span></h2>
+    <ul id="players"></ul>
+    <label>Map <select id="lobby-map"></select></label>
+    <label>Difficulty <select id="lobby-difficulty"></select></label>
+    <button id="start" class="primary">Start game</button>
+    <p id="waiting">Waiting for the host to start…</p>
+    <button id="leave">Leave room</button>
+  </section>
+
+  <section id="character" class="screen" hidden>
+    <h2>Character</h2>
+    <div id="skins" class="grid"></div>
+    <button data-go="menu">Back</button>
+  </section>
+
+  <section id="maps" class="screen" hidden>
+    <h2>Maps</h2>
+    <label>Difficulty <select id="solo-difficulty"></select></label>
+    <div id="map-list" class="grid"></div>
+    <button data-go="menu">Back</button>
+  </section>
+
+  <section id="settings" class="screen" hidden>
+    <h2>Settings</h2>
+    <label>Name <input id="set-name" maxlength="14"></label>
+    <label>Graphics <select id="set-quality"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="ultra">Ultra (glow shader)</option></select></label>
+    <label>Camera sensitivity <input id="set-sensitivity" type="range" min="0.4" max="2" step="0.1"></label>
+    <label>Button size <input id="set-buttonSize" type="range" min="0.7" max="1.4" step="0.1"></label>
+    <label>Volume <input id="set-volume" type="range" min="0" max="1" step="0.1"></label>
+    <button data-go="menu">Back</button>
+  </section>
+
+  <section id="about" class="screen" hidden>
+    <h2>About</h2>
+    <p>Run, jump and fight through ten voxel worlds. Reach each flag, find the hidden chests, beat the boss and step into the portal.</p>
+    <p>Phone: left stick moves, drag the screen to look. SPRINT switches on and off.</p>
+    <p>Keyboard: WASD, Space, Shift, F or click to attack, Q and E to turn.</p>
+    <p>Gamepad: sticks, A jump, X attack, B sprint.</p>
+    <button data-go="menu">Back</button>
+  </section>
+
+  <div id="hud" class="screen" hidden>
+    <header>
+      <div><b id="map-name"></b><span id="progress"></span><span id="time"></span></div>
+      <button id="restart">Checkpoint</button>
+      <button id="quit">Menu</button>
+    </header>
+    <div id="boss" hidden><div id="boss-bar"></div></div>
+    <div id="touch">
+      <div id="joystick"><div id="knob"></div></div>
+      <button id="btn-sprint">SPRINT</button>
+      <button id="btn-attack">ATTACK</button>
+      <button id="btn-jump">JUMP</button>
+    </div>
+  </div>
+
+  <section id="win" class="screen" hidden>
+    <h2>Course complete!</h2>
+    <p id="win-time"></p>
+    <button id="win-menu" class="primary">Back to menu</button>
+  </section>
+
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
